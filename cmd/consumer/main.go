@@ -107,7 +107,7 @@ func main() {
 	// Дефолтных 100ms не хватит
 	//
 	// Что будет если не уложимся:
-	// 1. Sarama перестаёт фетчить новые сообщения для этой партиции
+	// 1. Sarama временно перестаёт фетчить новые сообщения для этой партиции (пока медленное сообщение не обработается)
 	// 2. Логирует warning "consumer processing time exceeded"
 	config.Consumer.MaxProcessingTime = 500 * time.Millisecond // дефолт: 100ms
 
