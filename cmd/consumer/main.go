@@ -63,7 +63,6 @@ func main() {
 	// Sticky: при ребалансе переезжают только осиротевшие партиции.
 	// Воркеры одинаковые, бригаде без разницы какой pod обрабатывает.
 	// Но Sticky = быстрее ребаланс, меньше простой, меньше повторных сообщений.
-	// Плюс in-memory кэш остаётся тёплым.
 	config.Consumer.Group.Rebalance.GroupStrategies = []sarama.BalanceStrategy{
 		sarama.NewBalanceStrategySticky(), // дефолт: Range
 	}
